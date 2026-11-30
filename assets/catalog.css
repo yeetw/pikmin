@@ -114,6 +114,13 @@ h1 span { color: var(--orange); white-space: nowrap; }
 .empty { border: 1px dashed #cfc4da; border-radius: 14px; padding: 2rem 1rem; text-align: center; }
 .empty p { margin: 0 0 1rem; }
 .empty button { border: 0; border-radius: 8px; background: var(--plum); color: #fff; padding: 8px 13px; }
+.collection-dialog { width: min(400px, calc(100% - 36px)); padding: 22px; border: 1px solid var(--border); border-radius: 15px; color: var(--ink); background: #fff; box-shadow: 0 16px 52px #17102b3d; }
+.collection-dialog::backdrop { background: #1e17375c; }
+.collection-dialog h2 { margin: 0; font-size: 1.3rem; }
+.collection-dialog p { margin: 7px 0 18px; color: var(--muted); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.dialog-actions button { min-height: 44px; padding: 8px 16px; border: 1px solid #d8d0de; border-radius: 8px; background: #fff; }
+.dialog-actions button[value='confirm'] { border-color: var(--plum); background: var(--plum); color: #fff; }
 .footer { display: flex; justify-content: center; margin-block: 36px 26px; padding-top: 12px; border-top: 1px solid #ded6e5; font-size: .875rem; color: var(--muted); }
 .footer a { display: grid; place-items: center; min-height: 44px; padding-inline: 12px; font-weight: 700; letter-spacing: .1em; text-underline-offset: 4px; }
 

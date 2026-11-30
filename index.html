@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#302652">
   <meta name="description" content="瀏覽 yee 的 Pikmin Bloom 飾品圖鑑，依地點、系列與花色查找飾品，記錄你的收藏。">
   <title>飾品皮克敏圖鑑｜yee 的皮克敏</title>
-  <link rel="stylesheet" href="./assets/catalog.css?v=6">
-  <script src="./assets/catalog.js?v=3" type="module"></script>
+  <link rel="stylesheet" href="./assets/catalog.css?v=7">
+  <script src="./assets/catalog.js?v=4" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#catalog">跳到圖鑑</a>
@@ -90,6 +90,17 @@
   <footer class="wrap footer">
     <a href="#top" aria-label="TOP，回到頁首"><span lang="en">TOP</span></a>
   </footer>
+
+  <dialog class="collection-dialog" id="collection-dialog" aria-labelledby="collection-dialog-title" aria-describedby="collection-dialog-item">
+    <form method="dialog">
+      <h2 id="collection-dialog-title"></h2>
+      <p id="collection-dialog-item"></p>
+      <div class="dialog-actions">
+        <button value="cancel" autofocus>取消</button>
+        <button value="confirm">確認</button>
+      </div>
+    </form>
+  </dialog>
 
   <template id="card-template">
     <article class="card">

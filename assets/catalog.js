@@ -79,6 +79,10 @@ async function start() {
   const initialOverrideCount = overrides.size;
   const totals = new Map();
   const fragment = document.createDocumentFragment();
+  const dialog = document.querySelector('#collection-dialog');
+  const dialogTitle = document.querySelector('#collection-dialog-title');
+  const dialogItem = document.querySelector('#collection-dialog-item');
+  let applyCollectionChange;
 
   for (const color of colors) {
     document.querySelector('#color').add(new Option(`${color.label}色`, color.label));
@@ -125,13 +129,25 @@ async function start() {
       swatches.append(label);
       cells.set(color.label, checkbox);
 
-      checkbox.addEventListener('change', () => {
-        if (checkbox.checked === checkbox.defaultChecked) overrides.delete(key);
-        else overrides.set(key, checkbox.checked);
-        saveOverrides(overrides);
-        updateTotals();
-        updateResults();
-        if (card.hidden) results.focus();
+      checkbox.addEventListener('click', (event) => {
+        // A checkbox exposes the proposed value during click and reverts it when canceled.
+        event.preventDefault();
+        if (applyCollectionChange) return;
+        const checked = checkbox.checked;
+        dialogTitle.textContent = checked ? '標記為已收集？' : '取消收藏標記？';
+        dialogItem.textContent = `${title}・${color.label}色`;
+        applyCollectionChange = () => {
+          checkbox.checked = checked;
+          if (checked === checkbox.defaultChecked) overrides.delete(key);
+          else overrides.set(key, checked);
+          saveOverrides(overrides);
+          updateTotals();
+          updateResults();
+          if (card.hidden) results.focus();
+        };
+        checkbox.focus({ preventScroll: true });
+        dialog.returnValue = '';
+        dialog.showModal();
       });
     }
     fragment.append(card);
@@ -164,6 +180,11 @@ async function start() {
   }
 
   results.tabIndex = -1;
+  dialog.addEventListener('close', () => {
+    const apply = applyCollectionChange;
+    applyCollectionChange = undefined;
+    if (dialog.returnValue === 'confirm') apply?.();
+  });
   search.addEventListener('input', updateResults);
   clearSearch.addEventListener('click', () => {
     search.value = '';
