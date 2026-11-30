@@ -77,7 +77,8 @@ h1 span { color: var(--accent); white-space: nowrap; }
 .search-clear { position: absolute; inset: 50% 2px auto auto; transform: translateY(-50%); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--accent-strong); font-size: 1.6rem; font-weight: 650; line-height: 1; }
 .search-clear:hover, .search-clear:active { background: var(--soft-blue); }
 .search-clear:focus-visible { outline-offset: -3px; }
-.filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 13px; margin-top: 23px; }
+.filter-slot { margin-top: 23px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 13px; }
 .scope { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; margin: 0; padding: 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .scope span { display: block; min-width: 55px; padding: 6px 13px; border-radius: 7px; text-align: center; color: var(--muted); font-size: .925rem; font-weight: 650; }
 .scope label:hover span { background: var(--paper); }
@@ -87,7 +88,35 @@ h1 span { color: var(--accent); white-space: nowrap; }
 .select { position: relative; }
 .select::after { content: ''; width: 6px; height: 6px; border: solid var(--muted); border-width: 0 1.6px 1.6px 0; position: absolute; right: 14px; top: 16px; transform: rotate(45deg); pointer-events: none; }
 .select select { appearance: none; width: 100%; min-height: 42px; border: 1px solid var(--control-border); border-radius: 9px; background: var(--surface); padding: 7px 30px 7px 11px; font-size: .875rem; }
-.results-bar { margin-block: 13px 10px; color: var(--muted); font-size: .875rem; }
+.filter-shortcut, .filter-done { min-height: 44px; border: 0; border-radius: 10px; padding: 8px 16px; background: var(--accent-strong); color: #fff; font-weight: 700; }
+.filter-shortcut {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 1;
+  box-shadow: 0 3px 12px #47597540;
+}
+.filter-dialog {
+  position: fixed;
+  inset: auto 0 0;
+  width: min(100%, 440px);
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  margin: 0 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  color: var(--ink);
+}
+.filter-dialog:not([open]) { display: none; }
+.filter-dialog::backdrop { background: #29364766; }
+body:has(.filter-dialog:modal) { overflow: hidden; }
+.filter-dialog h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.filter-done { width: 100%; margin-top: 16px; }
+.results-bar { margin-block: 13px 10px; scroll-margin-top: 12px; color: var(--muted); font-size: .875rem; }
 
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .card { min-width: 0; min-height: 144px; display: flex; flex-direction: column; padding: 15px 16px 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
@@ -95,6 +124,7 @@ h1 span { color: var(--accent); white-space: nowrap; }
 .location { font-size: .875rem; font-weight: 650; color: var(--muted); }
 .rare { border-radius: 5px; padding: 2px 7px; color: #735a45; background: #f3f0e8; font-size: .78rem; font-weight: 720; }
 .card h3 { margin: 2px 0 13px; font-size: 1.23rem; line-height: 1.32; letter-spacing: -.02em; }
+.missing-colors { margin: -5px 0 8px; color: var(--accent-strong); font-size: .875rem; font-weight: 700; }
 .swatches { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); justify-items: stretch; gap: 4px; margin-top: auto; }
 .swatch { display: grid; justify-items: center; align-content: start; gap: 2px; min-width: 0; padding: 2px 0 1px; border-radius: 7px; }
 .swatch.selected-color { background: var(--soft-blue); box-shadow: inset 0 0 0 1px #a7b6ca; }
@@ -133,7 +163,7 @@ h1 span { color: var(--accent); white-space: nowrap; }
   .catalog { padding-top: 25px; }
   .section-heading { flex-direction: column; align-items: stretch; }
   .search { width: 100%; }
-  .filters { margin-top: 13px; }
+  .filter-slot { margin-top: 13px; }
 }
 
 @media (max-width: 520px) {

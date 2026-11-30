@@ -11,6 +11,8 @@ const colors = [
 const search = document.querySelector('#search');
 const clearSearch = document.querySelector('#search-clear');
 const filters = document.querySelector('#filters');
+const filterSlot = document.querySelector('#filter-slot');
+const filterDialog = document.querySelector('#filter-dialog');
 const cards = document.querySelector('#cards');
 const empty = document.querySelector('#empty');
 const results = document.querySelector('#results');
@@ -47,6 +49,42 @@ function matches(entry, query, scope, color, status) {
   return false;
 }
 
+function enableFilterShortcut(updateResults) {
+  if (typeof filterDialog.showModal !== 'function') return;
+  const shortcut = document.querySelector('#filter-shortcut');
+  const dialogTitle = document.querySelector('#filter-dialog-title');
+  const mobile = window.matchMedia('(max-width: 690px)');
+  const getFilterValues = () => new URLSearchParams(new FormData(filters)).toString();
+  let openingValues;
+
+  function updateShortcut() {
+    shortcut.hidden = !mobile.matches || filterSlot.getBoundingClientRect().bottom > 0;
+  }
+
+  shortcut.addEventListener('click', () => {
+    openingValues = getFilterValues();
+    filterSlot.style.minHeight = `${filterSlot.offsetHeight}px`;
+    dialogTitle.after(filters);
+    filterDialog.showModal();
+  });
+  filterDialog.addEventListener('close', () => {
+    filterSlot.append(filters);
+    filterSlot.style.removeProperty('min-height');
+    if (openingValues !== getFilterValues()) {
+      updateResults();
+      results.focus({ preventScroll: true });
+      results.scrollIntoView({ block: 'start' });
+    }
+    updateShortcut();
+  });
+  window.addEventListener('scroll', updateShortcut, { passive: true });
+  window.addEventListener('resize', () => {
+    if (!mobile.matches && filterDialog.open) filterDialog.close();
+    updateShortcut();
+  });
+  updateShortcut();
+}
+
 async function start() {
   const response = await fetch('./assets/catalog.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
@@ -71,6 +109,8 @@ async function start() {
     const category = item.location || '活動';
     const title = `${item.name}${item.rare ? '（稀有）' : ''}`;
     const tiles = new Map();
+    const missingColors = [];
+    const missingSummary = card.querySelector('.missing-colors');
     card.querySelector('.location').textContent = category;
     card.querySelector('.rare').hidden = !item.rare;
     card.querySelector('h3').textContent = item.name;
@@ -81,6 +121,7 @@ async function start() {
       const collection = item.collection.get(color.label);
       if (!collection) continue;
       const { marked, total } = collection;
+      if (marked < total) missingColors.push(color.label);
       const tile = document.createElement('span');
       tile.className = `swatch ${color.theme}`;
       tile.classList.toggle('is-marked', marked > 0);
@@ -103,8 +144,9 @@ async function start() {
       swatches.append(tile);
       tiles.set(color.label, tile);
     }
+    if (missingColors.length) missingSummary.textContent = `缺${missingColors.join('、')}`;
     fragment.append(card);
-    return { ...item, card, tiles, searchText: normalize(`${title} ${category}`) };
+    return { ...item, card, tiles, missingSummary, searchText: normalize(`${title} ${category}`) };
   });
 
   function updateResults() {
@@ -114,6 +156,7 @@ async function start() {
     let visible = 0;
     for (const entry of entries) {
       entry.card.hidden = !matches(entry, query, scope, color, status);
+      entry.missingSummary.hidden = status !== 'unmarked' || !entry.missingSummary.textContent;
       for (const [label, tile] of entry.tiles) tile.classList.toggle('selected-color', color === label);
       if (!entry.card.hidden) visible++;
     }
@@ -128,7 +171,9 @@ async function start() {
     search.focus();
     updateResults();
   });
-  filters.addEventListener('change', updateResults);
+  filters.addEventListener('change', () => {
+    if (!filterDialog.open) updateResults();
+  });
   filters.addEventListener('submit', (event) => event.preventDefault());
   document.querySelector('#reset').addEventListener('click', () => {
     filters.reset();
@@ -137,8 +182,9 @@ async function start() {
     search.focus();
   });
   cards.append(fragment);
-  filters.hidden = false;
+  filterSlot.hidden = false;
   updateResults();
+  enableFilterShortcut(updateResults);
 }
 
 start().catch((error) => {
