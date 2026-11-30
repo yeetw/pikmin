@@ -42,7 +42,7 @@ async function start() {
   let allMarked = 0;
 
   for (const color of colors) {
-    document.querySelector('#color').add(new Option(`${color.label}色`, color.label));
+    document.querySelector('#color').add(new Option(`${color.label}皮`, color.label));
     const total = document.createElement('li');
     total.className = `color-total ${color.theme}`;
     const count = document.createElement('strong');
