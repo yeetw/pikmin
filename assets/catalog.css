@@ -110,7 +110,7 @@ h1 span { color: var(--accent); white-space: nowrap; }
 .color-name { font-size: .875rem; color: var(--ink); }
 .red { --color-bg: #ff6666; }
 .yellow { --color-bg: #f7d58c; }
-.blue { --color-bg: #4ab8d8; }
+.blue { --color-bg: #3394c8; }
 .purple { --color-bg: #c6a8e1; }
 .white { --color-bg: #f7f9f9; --fill-border: #d7dddd; }
 .pink { --color-bg: #f7c6d7; }
