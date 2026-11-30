@@ -16,7 +16,6 @@ const empty = document.querySelector('#empty');
 const results = document.querySelector('#results');
 const cardTemplate = document.querySelector('#card-template');
 const colorTotals = document.querySelector('#color-totals');
-const markedCount = document.querySelector('#marked-count');
 const number = new Intl.NumberFormat('zh-TW');
 
 function normalize(value) {
@@ -53,7 +52,6 @@ async function start() {
   if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
   const data = (await response.json()).map((item) => ({ ...item, collection: collectionByColor(item) }));
   const fragment = document.createDocumentFragment();
-  let allMarked = 0;
 
   for (const color of colors) {
     document.querySelector('#color').add(new Option(`${color.label}皮`, color.label));
@@ -62,13 +60,11 @@ async function start() {
     const count = document.createElement('strong');
     const marked = data.reduce((sum, item) => sum + (item.collection.get(color.label)?.marked ?? 0), 0);
     count.textContent = number.format(marked);
-    allMarked += marked;
     const label = document.createElement('span');
     label.textContent = color.label;
     total.append(count, label);
     colorTotals.append(total);
   }
-  markedCount.textContent = number.format(allMarked);
 
   const entries = data.map((item) => {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
