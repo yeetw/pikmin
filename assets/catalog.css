@@ -77,9 +77,9 @@ h1 span { color: var(--orange); white-space: nowrap; }
 .select select { appearance: none; width: 100%; min-height: 42px; border: 1px solid #d8d0de; border-radius: 9px; background: #fff; padding: 7px 30px 7px 11px; font-size: .875rem; }
 .results-bar { display: flex; justify-content: space-between; align-items: center; gap: 7px 15px; flex-wrap: wrap; margin-block: 13px 10px; color: var(--muted); font-size: .875rem; }
 .results-bar p { margin: 0; }
-.legend { display: flex; align-items: center; gap: 6px; }
-.legend-checked { color: #503a70; font-weight: 800; }
-.legend-empty { margin-left: 8px; }
+.legend { display: flex; align-items: center; gap: 12px; }
+.legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.legend .mark { width: 24px; border-radius: 6px; font-size: .875rem; }
 #storage-warning { color: #8a3b14; }
 
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -92,11 +92,10 @@ h1 span { color: var(--orange); white-space: nowrap; }
 .swatch { display: grid; justify-items: center; align-content: start; gap: 2px; min-width: 0; padding: 2px 0 1px; border-radius: 7px; }
 .swatch:hover { background: #f4f0f8; }
 .swatch.selected-color { background: #f4eefb; box-shadow: inset 0 0 0 1px #a888c9; }
-.mark { display: grid; place-items: center; width: min(100%, 30px); aspect-ratio: 1; min-height: 21px; border: 1px solid var(--color-line); border-radius: 8px; background: #fff; color: var(--color-text); font-size: .9rem; line-height: 1; }
-.mark::before { content: '○'; font-size: .72rem; }
-.swatch input:checked + .mark { background: var(--color-bg); border-color: transparent; }
-.swatch input:checked + .mark::before { content: '✓'; font-weight: 800; font-size: .95rem; }
-.swatch.white input:checked + .mark { border-color: var(--color-line); }
+.mark { display: grid; place-items: center; width: min(100%, 34px); aspect-ratio: 1; min-height: 21px; border: 1px dashed #a8a0b0; border-radius: 8px; background: #f4f2f5; color: #62596b; font-size: .94rem; font-weight: 550; line-height: 1; }
+.mark::before { content: '無'; }
+.mark.legend-checked, .swatch input:checked + .mark { border: 1px solid var(--color-line); background: var(--color-bg); color: var(--color-text); font-weight: 800; }
+.mark.legend-checked::before, .swatch input:checked + .mark::before { content: '有'; }
 .color-name { font-size: .875rem; color: #5b5069; }
 .red { --color-bg: #f7c7cc; --color-line: #e3a5b0; --color-text: #85273c; }
 .yellow { --color-bg: #ffe29b; --color-line: #d9bb68; --color-text: #72500f; }
