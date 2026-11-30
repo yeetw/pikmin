@@ -54,8 +54,7 @@ button, select, .scope label { cursor: pointer; }
 
 .masthead { border-bottom: 1px solid var(--border); }
 .nav { display: flex; align-items: center; justify-content: space-between; min-height: 69px; border-bottom: 1px solid var(--border); }
-.brand { font-size: 2rem; font-weight: 850; line-height: 1; letter-spacing: -.09em; text-decoration: none; }
-.brand span { color: var(--accent); }
+.brand { font-size: 2rem; font-weight: 850; line-height: 1; letter-spacing: -.035em; text-decoration: none; }
 .gallery-link { color: var(--accent-strong); font-size: .9rem; text-decoration-color: #a7b6ca; text-underline-offset: 4px; }
 .hero { display: grid; grid-template-columns: 1fr minmax(360px, 42%); align-items: center; gap: 32px; padding-block: 49px 55px; }
 .overline { margin: 0 0 11px; color: var(--muted); font-size: .8rem; font-weight: 750; letter-spacing: .23em; }
