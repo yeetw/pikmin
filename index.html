@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#302652">
   <meta name="description" content="瀏覽 yee 的 Pikmin Bloom 飾品圖鑑，依地點、系列與花色查找飾品，記錄你的收藏。">
   <title>飾品皮克敏圖鑑｜yee 的皮克敏</title>
-  <link rel="stylesheet" href="./assets/catalog.css">
-  <script src="./assets/catalog.js" type="module"></script>
+  <link rel="stylesheet" href="./assets/catalog.css?v=2">
+  <script src="./assets/catalog.js?v=2" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#catalog">跳到圖鑑</a>
@@ -38,10 +38,11 @@
         <h2>瀏覽圖鑑</h2>
         <p>點選色格可標記收藏，變更儲存在這個瀏覽器。</p>
       </div>
-      <label class="search">
-        <span class="sr-only">搜尋飾品或地點</span>
+      <div class="search">
+        <label class="sr-only" for="search">搜尋飾品或地點</label>
         <input id="search" type="search" placeholder="搜尋飾品或地點" spellcheck="false" autocomplete="off">
-      </label>
+        <button class="search-clear" id="search-clear" type="button" aria-label="清除搜尋" hidden>×</button>
+      </div>
     </div>
 
     <form class="filters" id="filters" aria-label="篩選圖鑑" hidden>

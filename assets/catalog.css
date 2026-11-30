@@ -59,8 +59,12 @@ h1 span { color: var(--orange); white-space: nowrap; }
 .search { position: relative; width: min(100%, 355px); flex-shrink: 0; }
 .search::before { content: ''; position: absolute; left: 17px; top: 15px; width: 12px; height: 12px; border: 1.7px solid #6b6079; border-radius: 50%; pointer-events: none; }
 .search::after { content: ''; position: absolute; left: 28px; top: 28px; width: 7px; height: 1.7px; background: #6b6079; transform: rotate(45deg); pointer-events: none; }
-.search input { width: 100%; min-height: 47px; padding: 10px 14px 10px 43px; border: 1px solid #cfc7d5; border-radius: 10px; background: #fff; }
+.search input { appearance: none; width: 100%; min-height: 47px; padding: 10px 52px 10px 43px; border: 1px solid #cfc7d5; border-radius: 10px; background: #fff; }
 .search input::placeholder { color: var(--muted); }
+.search input::-webkit-search-cancel-button { appearance: none; }
+.search-clear { position: absolute; inset: 50% 2px auto auto; transform: translateY(-50%); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--plum); font: 650 1.6rem/1 system-ui, sans-serif; }
+.search-clear:hover, .search-clear:active { background: #efebf2; }
+.search-clear:focus-visible { outline-offset: -3px; }
 .filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 13px; margin-top: 23px; }
 .scope { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; margin: 0; padding: 4px; border: 1px solid var(--border); border-radius: 10px; background: #efebf2; }
 .scope span { display: block; min-width: 55px; padding: 6px 13px; border-radius: 7px; text-align: center; color: #544964; font-size: .925rem; font-weight: 650; }

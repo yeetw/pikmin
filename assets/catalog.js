@@ -10,6 +10,7 @@ const colors = [
 ];
 const storageKey = 'yee-pikmin-collection-v1';
 const search = document.querySelector('#search');
+const clearSearch = document.querySelector('#search-clear');
 const filters = document.querySelector('#filters');
 const cards = document.querySelector('#cards');
 const empty = document.querySelector('#empty');
@@ -125,6 +126,7 @@ async function start() {
   function updateResults() {
     const { scope, color, status } = Object.fromEntries(new FormData(filters));
     const query = normalize(search.value);
+    clearSearch.hidden = search.value === '';
     let visible = 0;
     for (const entry of entries) {
       entry.card.hidden = !matches(entry, query, scope, color, status);
@@ -138,6 +140,11 @@ async function start() {
 
   results.tabIndex = -1;
   search.addEventListener('input', updateResults);
+  clearSearch.addEventListener('click', () => {
+    search.value = '';
+    search.focus();
+    updateResults();
+  });
   filters.addEventListener('change', updateResults);
   filters.addEventListener('submit', (event) => event.preventDefault());
   document.querySelector('#reset').addEventListener('click', () => {
