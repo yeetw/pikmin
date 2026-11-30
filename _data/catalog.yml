@@ -1,331 +1,456 @@
+# available 記錄已推出的顏色，marked 記錄此收藏已取得的顏色。
+# Pikipedia 地點圖鑑：https://www.pikminwiki.com/Decor_Pikmin#Gallery
+# Pikipedia 活動圖鑑：https://www.pikminwiki.com/Special_Decor_Pikmin
 - name: "廚師帽子"
   location: "餐廳"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/nov25-icepikmin-welcome
   marked: "紅黃藍紫白粉灰冰"
 - name: "廚師帽子"
   location: "餐廳"
   rare: true
+  available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰冰"
 - name: "咖啡杯"
   location: "咖啡廳"
+  available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰冰"
 - name: "咖啡杯"
   location: "咖啡廳"
   rare: true
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫"
 - name: "馬卡龍"
   location: "甜點店"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "甜甜圈"
   location: "甜點店"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "爆米花"
   location: "電影院"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "牙刷"
   location: "藥局"
+  available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "牙刷"
   location: "藥局"
   rare: true
+  available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
   marked: "灰"
 - name: "蒲公英"
   location: "動物園"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "鍬形蟲"
   location: "森林"
+  available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰冰"
 - name: "橡栗"
   location: "森林"
+  available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰冰"
 - name: "鍬形蟲"
   location: "森林"
   rare: true
+  available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
   marked: "紅"
 - name: "橡栗"
   location: "森林"
   rare: true
+  available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
   marked: "冰"
 - name: "擬餌"
   location: "水邊"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "擬餌"
   location: "水邊"
   rare: true
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃灰"
 - name: "郵票"
   location: "郵局"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白"
 - name: "畫框"
   location: "美術館"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅紫白灰"
 - name: "飛機玩具"
   location: "機場"
+  available: "紅黃藍紫白粉灰" # 遊戲圖鑑截圖 IMG_2062
   marked: "紅黃藍紫灰"
 - name: "機場行李吊牌"
   location: "機場"
+  available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖 IMG_2062
   marked: "粉"
 - name: "電車紙模型"
   location: "車站"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "票券"
   location: "車站"
+  available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "票券"
   location: "車站"
   rare: true
+  available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
   marked: "紅粉灰"
 - name: "貝殼"
   location: "海灘"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃紫粉灰"
 - name: "漢堡"
   location: "漢堡店"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "瓶蓋"
   location: "便利店"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "零食"
   location: "便利店"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "蘑菇"
   location: "超市"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "香蕉"
   location: "超市"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "香蕉"
   location: "超市"
   rare: true
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "灰"
 - name: "法國麵包"
   location: "麵包店"
+  available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖 IMG_2063
   marked: "紅黃藍紫白粉灰"
 - name: "法國麵包"
   location: "麵包店"
   rare: true
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍白粉"
 - name: "糕點"
   location: "麵包店"
+  available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖 IMG_2063
   marked: ""
 - name: "剪刀"
   location: "美容院"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "剪刀"
   location: "美容院"
   rare: true
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅"
 - name: "髮圈"
   location: "服裝店"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "三葉草"
   location: "公園"
+  available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖 IMG_2064
   marked: "紅黃藍紫白粉灰冰"
 - name: "四葉幸運草"
   location: "公園"
+  available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖 IMG_2064
   marked: "紅藍紫白粉灰冰"
 - name: "迷你書"
   location: "圖書館"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "金幣"
   location: "路邊"
   rare: true
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/nov25-icepikmin-welcome
   marked: "紅黃藍紫白粉灰冰"
 - name: "貼紙（綠）"
   location: "路邊"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/nov25-icepikmin-welcome
   marked: "紅黃藍紫白粉灰冰"
 - name: "貼紙（藍）"
   location: "路邊"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/nov25-icepikmin-welcome
   marked: "紅黃藍紫白粉灰冰"
 - name: "貼紙（黃）"
   location: "路邊"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/nov25-icepikmin-welcome
   marked: "紅黃藍紫白粉灰冰"
 - name: "金幣"
   location: "路邊"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/nov25-icepikmin-welcome
   marked: "紅黃藍紫白粉灰冰"
 - name: "壽司"
   location: "壽司餐廳"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/february23-sushidecorpikmin https://pikminbloom.com/zh_hant/news/0407
   marked: "紅黃藍紫白粉灰"
 - name: "山丘別針徽章"
   location: "山丘"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/august24-mountaindecor https://pikminbloom.com/zh_hant/news/0623
   marked: "白粉灰"
 - name: "體育館鑰匙圈"
   location: "體育館"
+  available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
   marked: "紅黃紫白粉灰"
 - name: "葉子帽"
   location: "雨天"
+  available: "藍" # https://pikminbloom.com/zh_hant/news/0613
   marked: "藍"
 - name: "雪"
   location: "下雪"
+  available: "藍白冰" # https://pikminbloom.com/zh_hant/news/nov25-dlc https://pikminbloom.com/zh_hant/news/dec23-snowdecor
   marked: "藍白"
 - name: "主題樂圈門票"
   location: "主題樂圈"
+  available: "紅黃藍" # https://pikminbloom.com/zh_hant/news/0805
   marked: "紅黃"
 - name: "公車紙模型"
   location: "公車站"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "披薩"
   location: "義式餐廳"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "義大利麵"
   location: "義式餐廳"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "拉麵鑰匙圈"
   location: "拉麵店"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/feb24-ramendecor https://pikminbloom.com/zh_hant/news/april23-ramendecorpikmin
   marked: "紅黃藍紫白粉灰"
 - name: "橋樑別針"
   location: "橋樑"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/april24-bridgedecor https://pikminbloom.com/zh_hant/news/may23-bridgekeychain
   marked: "紅黃藍紫白粉灰"
 - name: "飯店備品"
   location: "飯店"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "化妝品"
   location: "化妝品商店"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "運勢（大吉）"
   location: "神社和寺廟"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/dec23-fortunedecor
   marked: "紅黃灰"
 - name: "運勢（吉）"
   location: "神社和寺廟"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/dec23-fortunedecor
   marked: "黃藍紫粉"
 - name: "運勢（中吉）"
   location: "神社和寺廟"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/dec23-fortunedecor
   marked: "黃藍白粉"
 - name: "運勢（小吉）"
   location: "神社和寺廟"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/dec23-fortunedecor
   marked: "藍紫白粉"
 - name: "運勢（末吉）"
   location: "神社和寺廟"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/dec23-fortunedecor
   marked: "紅黃藍白粉灰"
 - name: "電池"
   location: "電器行"
+  available: "黃" # https://pikminbloom.com/zh_hant/news/nov23-batterydecor
   marked: "黃"
   # 同色飾品依遊戲圖鑑的順序記錄。
   variants:
     黃: [true, false, true, false, true, true]
 - name: "仙女燈"
   location: "電器行"
+  available: "黃" # https://pikminbloom.com/zh_hant/news/dec23-fairylightsdecor
   marked: "黃"
   variants:
     黃: [true, true]
 - name: "一碗咖哩"
   location: "咖哩餐廳"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅藍紫白粉灰"
 - name: "工具"
   location: "五金行"
+  available: "紅黃藍紫白粉灰" # 遊戲圖鑑截圖 IMG_2066
   marked: "紅黃藍紫白灰"
 - name: "校徽胸針"
   location: "大學 & 學院"
+  available: "紅黃藍" # Pikipedia 地點圖鑑
   marked: "紅黃藍"
 - name: "塔可餅"
   location: "墨西哥餐廳"
+  available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
   marked: "紅紫粉"
 - name: "洗衣用品"
   location: "自助洗衣店&乾洗店"
+  available: "紅黃藍紫白粉灰" # 遊戲圖鑑截圖 IMG_2067
   marked: "紅黃藍粉"
 - name: "韓國餐廳"
   location: "韓國餐廳"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/mar26-kimchidecor
   marked: "藍紫粉"
 - name: "文具"
   location: "文具店"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/june26-stationerydecor
   marked: "黃白"
 - name: "超級瑪利歐鑰匙圈"
+  available: "紅黃藍紫" # https://pikminbloom.com/zh_hant/news/apr26-supermario
   marked: "紅黃藍紫"
 - name: "農曆新年飾品"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/feb24-lunarnewyear
   marked: "紅黃藍紫白粉灰"
 - name: "萬聖節糖果"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/oct24-halloween
   marked: "紅黃藍紫白粉"
 - name: "萬聖節燈"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/oct24-halloween
   marked: "紅黃紫白粉灰"
 - name: "連指手套"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/dec23-mittendecorevent
   marked: "黃藍紫白粉灰"
 - name: "2024 眼鏡"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/jan26-osechi
   marked: "紅黃紫白灰"
 - name: "逆轉情人節貼紙"
+  available: "紅黃藍紫白粉灰" # Pikipedia 活動圖鑑
   marked: "紅藍白粉灰"
 - name: "禮物貼紙（金色）"
+  available: "紅黃藍紫白粉灰" # Pikipedia 活動圖鑑，遊戲圖鑑截圖 IMG_2061
   marked: "紅藍白"
 - name: "復活節彩蛋"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/april26-tulipfestival
   marked: "紅黃紫白灰"
 - name: "兔寶寶彩蛋"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/april26-tulipfestival
   marked: "紅黃藍白粉灰"
 - name: "皮克敏 4 的宇宙船"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/july23-pikmin4event
   marked: "白灰"
 - name: "麻將牌"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/aug23-mahjongevent
   marked: ""
 - name: "冰淇淋：經典"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/july26-orchestra
   marked: "紅黃藍紫白粉灰"
 - name: "冰淇淋：2024 口味"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/august26-resortevent
   marked: "紅黃藍紫白粉灰"
-- name: "拼圖：2021 夏日回憶"
+- name: "拼圖：2021 秋日回憶"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/nov25-4thanniv
   marked: "紅黃藍紫白粉"
 - name: "拼圖：2022 夏日回憶"
+  available: "紅黃藍紫白粉灰" # Pikipedia 活動圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "拼圖：2023 夏日回憶"
+  available: "紅黃藍紫白粉灰" # Pikipedia 活動圖鑑
   marked: "紅黃藍紫白粉灰"
 - name: "夏季貼紙"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/aug25-shavediceevent
   marked: "黃藍紫白粉灰"
 - name: "秋季貼紙"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/aug26-sausagedecor
   marked: "紅藍紫白粉灰"
 - name: "遊戲卡牌"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/may26-famicomcassette
   marked: ""
 - name: "珊瑚"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/july24-coraldecor
   marked: "紅黃藍紫白粉灰"
 - name: "藍色玫瑰花結"
+  available: "藍" # https://pikminbloom.com/zh_hant/news/sep26-challengeanywhere
   marked: "藍"
 - name: "紫色玫瑰花結"
+  available: "紫" # https://pikminbloom.com/zh_hant/news/mar26-challengeanywhere
   marked: "紫"
 - name: "三週年紀念杯子蛋糕"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/nov25-4thanniv
   marked: "紅黃藍紫白粉灰"
 - name: "裝飾球"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/dec25-ornament
   marked: "紅黃藍紫粉灰"
 - name: "2025 派對拉炮"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/jan26-osechi
   marked: "紅黃藍紫白粉灰"
 - name: "巧克力"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/feb26-valentines
   marked: "黃藍紫灰"
 - name: "下午茶"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/apr25-afternoonteaevent
   marked: "紅藍白"
 - name: "Nintendo 遊戲機"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/may26-famicomcassette
   marked: "紅藍白粉"
 - name: "迷你樂器：銅管樂團"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/july26-orchestra
   marked: "紅黃藍紫白粉灰"
 - name: "衝浪板鑰匙圈"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/july25-beachevent
   marked: "紅黃藍紫白粉灰"
 - name: "刨冰"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/august26-resortevent
   marked: "紅黃藍紫白粉灰"
 - name: "月餅"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/aug26-sausagedecor
   marked: "紅黃藍紫白粉灰"
 - name: "照片鈕扣徽章"
+  available: "紅" # https://pikminbloom.com/zh_hant/news/oct26-japanmatsuri
   marked: "紅"
 - name: "骷髏頭"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/oct25-dayofthedeadevent
   marked: "紅黃藍紫白粉"
 - name: "四週年紀念繁花禮盒"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/nov25-4thanniv
   marked: "紅黃藍紫白粉灰冰"
 - name: "四週年紀念零食"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/dec25-familymart
   marked: "紅黃藍紫白粉灰"
 - name: "2025 裝飾"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/dec25-ornament
   marked: "黃紫白粉灰冰"
 - name: "奶嘴"
+  available: "紅" # Pikipedia 活動圖鑑，發放公告 https://pikminbloom.com/zh_hant/news/nov25-closetoyou
   marked: "紅"
 - name: "日式年菜"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/jan26-osechi
   marked: "紅黃藍白粉灰"
 - name: "2026 巧克力"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/feb26-valentines
   marked: "紅黃藍紫白粉灰冰"
 - name: "彩色粉末"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/mar26-festivalofcolors
   marked: "紅黃藍粉灰冰"
 - name: "荷蘭木鞋鑰匙圈"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/april26-tulipfestival
   marked: "紅黃藍紫白粉灰冰"
 - name: "遊戲卡匣"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/may26-famicomcassette
   marked: "紅黃藍紫白粉灰冰"
 - name: "花冠"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/june26-garland
   marked: "紅黃藍紫白粉灰冰"
 - name: "迷你樂器：管弦樂團"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/july26-orchestra
   marked: "紅藍紫白灰冰"
 - name: "峇里島雕刻"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/august26-resortevent
   marked: "紅黃紫白粉"
 - name: "香腸"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/aug26-sausagedecor
   marked: "紅黃藍紫白粉灰冰"
 - name: "五週年紀念玩具珠寶"
+  available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/nov26-5thanniv
   marked: "紅藍紫白粉"
 - name: "五週年紀念零食"
+  available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/nov26-familymart
   marked: "紅黃藍紫白粉灰"
 - name: "金色飛機玩具"
+  available: "黃" # https://pikminbloom.com/zh_hant/news/oct25-evaair
   marked: "黃"

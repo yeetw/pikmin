@@ -26,6 +26,7 @@ function normalize(value) {
 function collectionByColor(item) {
   const collection = new Map();
   for (const { label } of colors) {
+    if (item.available?.includes(label) === false) continue;
     const variants = item.variants ? item.variants[label] : [item.marked.includes(label)];
     if (!variants?.length) continue;
     collection.set(label, { marked: variants.filter(Boolean).length, total: variants.length });
@@ -38,6 +39,7 @@ function matches(entry, query, scope, color, status) {
   if (scope === 'rare' && !entry.rare) return false;
   if (scope === 'place' && !entry.location) return false;
   if (scope === 'event' && entry.location) return false;
+  if (color && !entry.collection.has(color)) return false;
   if (status === 'all') return true;
   for (const [label, { marked, total }] of entry.collection) {
     if (color && color !== label) continue;
