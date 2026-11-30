@@ -54,7 +54,7 @@ button, select, .scope label { cursor: pointer; }
 
 .masthead { border-bottom: 1px solid var(--border); }
 .nav { display: flex; align-items: center; justify-content: space-between; min-height: 69px; border-bottom: 1px solid var(--border); }
-.brand { font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 400; line-height: 1; text-decoration: none; }
+.brand { font-family: "jf open Huninn", Nunito, sans-serif; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 400; line-height: 1; text-decoration: none; }
 .gallery-link { color: var(--accent-strong); font-size: .9rem; text-decoration-color: #a7b6ca; text-underline-offset: 4px; }
 .hero { display: grid; grid-template-columns: 1fr minmax(360px, 42%); align-items: center; gap: 32px; padding-block: 49px 55px; }
 h1 { margin: 0; font-size: clamp(2.7rem, 5vw, 4.8rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 850; }
