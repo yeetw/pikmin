@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#302652">
+  <meta name="description" content="瀏覽 yee 的 Pikmin Bloom 飾品圖鑑，依地點、系列與花色查找飾品，記錄你的收藏。">
+  <title>飾品皮克敏圖鑑｜yee 的皮克敏</title>
+  <link rel="stylesheet" href="./assets/catalog.css">
+  <script src="./assets/catalog.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">跳到圖鑑</a>
+  <header class="masthead" id="top">
+    <nav class="wrap nav" aria-label="網站導覽">
+      <a class="brand" href="./">yee<span>.</span></a>
+      <a class="gallery-link" href="https://www.pikminwiki.com/Decor_Pikmin">查看角色圖片</a>
+    </nav>
+    <div class="wrap hero">
+      <div>
+        <p class="overline">PIKMIN BLOOM</p>
+        <h1>飾品皮克敏<span>圖鑑</span></h1>
+        <p class="intro">從咖啡杯到森林裡的橡栗，翻找飾品並記下你的收藏。</p>
+      </div>
+      <section class="progress-panel" aria-labelledby="progress-title">
+        <div class="progress-heading">
+          <h2 id="progress-title">收藏紀錄</h2>
+          <p><strong id="marked-count">—</strong><span>個色格已標記</span></p>
+        </div>
+        <ul class="color-totals" id="color-totals" aria-label="各色標記數"></ul>
+      </section>
+    </div>
+  </header>
+
+  <main class="wrap catalog" id="catalog" tabindex="-1">
+    <div class="section-heading">
+      <div>
+        <h2>瀏覽圖鑑</h2>
+        <p>點選色格可標記收藏，變更儲存在這個瀏覽器。</p>
+      </div>
+      <label class="search">
+        <span class="sr-only">搜尋飾品或地點</span>
+        <input id="search" type="search" placeholder="搜尋飾品或地點" spellcheck="false" autocomplete="off">
+      </label>
+    </div>
+
+    <form class="filters" id="filters" aria-label="篩選圖鑑" hidden>
+      <fieldset class="scope">
+        <legend class="sr-only">飾品系列</legend>
+        <label><input type="radio" name="scope" value="all" checked><span>全部</span></label>
+        <label><input type="radio" name="scope" value="place"><span>地點</span></label>
+        <label><input type="radio" name="scope" value="event"><span>活動</span></label>
+        <label><input type="radio" name="scope" value="rare"><span>稀有</span></label>
+      </fieldset>
+      <div class="filter-options">
+        <label class="select"><span class="sr-only">花色</span><select name="color" id="color"><option value="">全部花色</option></select></label>
+        <label class="select"><span class="sr-only">標記狀態</span><select name="status">
+          <option value="all">所有標記狀態</option>
+          <option value="marked">已標記</option>
+          <option value="unmarked">未標記</option>
+        </select></label>
+      </div>
+    </form>
+
+    <div class="results-bar">
+      <p id="results" role="status">正在載入圖鑑…</p>
+      <p class="legend"><span class="legend-checked" aria-hidden="true">✓</span> 已標記 <span class="legend-empty" aria-hidden="true">○</span> 未標記</p>
+    </div>
+    <p id="storage-warning" role="status" hidden>瀏覽器無法儲存變更，重新整理後會恢復試算表的標記。</p>
+    <div class="cards" id="cards"></div>
+    <div class="empty" id="empty" hidden>
+      <p>找不到符合條件的飾品。</p>
+      <button type="button" id="reset">清除搜尋與篩選</button>
+    </div>
+    <noscript><p>請啟用 JavaScript 以瀏覽圖鑑。</p></noscript>
+  </main>
+
+  <footer class="wrap footer">
+    <div><p>資料來源為「yee 皮克敏」試算表主表。空白色格表示表中未標記。</p><p>玩家整理的非官方圖鑑。</p></div>
+    <a href="#top">回到頂端</a>
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <header class="card-meta"><span class="location"></span><span class="rare" hidden>稀有</span></header>
+      <h3></h3>
+      <div class="swatches" role="group" aria-label="各色收藏狀態"></div>
+    </article>
+  </template>
+</body>
+</html>
