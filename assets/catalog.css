@@ -108,9 +108,8 @@ h1 span { color: var(--orange); white-space: nowrap; }
 .empty { border: 1px dashed #cfc4da; border-radius: 14px; padding: 2rem 1rem; text-align: center; }
 .empty p { margin: 0 0 1rem; }
 .empty button { border: 0; border-radius: 8px; background: var(--plum); color: #fff; padding: 8px 13px; }
-.footer { display: flex; justify-content: space-between; align-items: start; gap: 15px; margin-block: 36px 26px; padding-top: 16px; border-top: 1px solid #ded6e5; font-size: .875rem; color: var(--muted); }
-.footer p { margin: 0 0 5px; }
-.footer a { white-space: nowrap; text-underline-offset: 3px; }
+.footer { display: flex; justify-content: center; margin-block: 36px 26px; padding-top: 12px; border-top: 1px solid #ded6e5; font-size: .875rem; color: var(--muted); }
+.footer a { display: grid; place-items: center; min-height: 44px; padding-inline: 12px; font-weight: 700; letter-spacing: .1em; text-underline-offset: 4px; }
 
 @media (max-width: 940px) {
   .hero { grid-template-columns: 1fr minmax(290px, 43%); gap: 24px; padding-block: 40px 45px; }
