@@ -313,6 +313,9 @@
 - name: "萬聖節燈"
   available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/oct24-halloween
   marked: "紅黃紫白粉灰"
+- name: "萬聖節：彩繪玻璃"
+  available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖 IMG_2070 2.PNG
+  marked: "紅黃紫白粉灰冰"
 - name: "連指手套"
   available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/dec23-mittendecorevent
   marked: "黃藍紫白粉灰"
@@ -320,11 +323,11 @@
   available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/jan26-osechi
   marked: "紅黃紫白灰"
 - name: "逆轉情人節貼紙"
-  available: "紅黃藍紫白粉灰" # Pikipedia 活動圖鑑
+  available: "紅黃藍紫白粉灰" # 遊戲圖鑑截圖 IMG_2069 2.PNG
   marked: "紅藍白粉灰"
 - name: "禮物貼紙（金色）"
-  available: "紅黃藍紫白粉灰" # Pikipedia 活動圖鑑，遊戲圖鑑截圖 IMG_2061
-  marked: "紅藍白"
+  available: "紅黃藍紫白粉灰" # 遊戲圖鑑截圖 IMG_2069 2.PNG
+  marked: "紅黃藍白"
 - name: "復活節彩蛋"
   available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/april26-tulipfestival
   marked: "紅黃紫白灰"
