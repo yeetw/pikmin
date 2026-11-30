@@ -59,7 +59,6 @@ button, select, .scope label { cursor: pointer; }
 .hero { display: grid; grid-template-columns: 1fr minmax(360px, 42%); align-items: center; gap: 32px; padding-block: 49px 55px; }
 h1 { margin: 0; font-size: clamp(2.7rem, 5vw, 4.8rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 850; }
 h1 span { color: var(--accent); white-space: nowrap; }
-.intro { margin: 14px 0 0; color: var(--muted); }
 .progress-panel { padding: 19px 21px 18px; border: 1px solid var(--soft-blue-border); border-radius: 17px; background: var(--soft-blue); }
 .progress-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; }
 .progress-heading h2 { margin: 0; font-weight: 700; font-size: 1rem; }
@@ -130,7 +129,6 @@ h1 span { color: var(--accent); white-space: nowrap; }
   .wrap { width: calc(100% - 36px); }
   .nav { min-height: 56px; }
   .hero { grid-template-columns: 1fr; padding-block: 29px 33px; gap: 22px; }
-  .intro { margin-top: 8px; }
   .progress-panel { padding: 11px 13px 13px; }
   .color-total strong { font-size: .92rem; }
   .catalog { padding-top: 25px; }
