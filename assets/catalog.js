@@ -30,6 +30,33 @@ function loadOverrides() {
   }
 }
 
+function saveOverrides(overrides) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...overrides]));
+  } catch {
+    storageWarning.hidden = false;
+  }
+}
+
+function downloadCatalog(entries) {
+  const yaml = entries.map(({ name, location, rare, cells }) => {
+    const marked = colors.filter(({ label }) => cells.get(label).checked).map(({ label }) => label).join('');
+    const lines = [`- name: ${JSON.stringify(name)}`];
+    if (location) lines.push(`  location: ${JSON.stringify(location)}`);
+    if (rare) lines.push('  rare: true');
+    lines.push(`  marked: ${JSON.stringify(marked)}`);
+    return lines.join('\n');
+  }).join('\n');
+  const url = URL.createObjectURL(new Blob([`${yaml}\n`], { type: 'application/yaml' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'catalog.yml';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function normalize(value) {
   return value.normalize('NFKC').toLocaleLowerCase('zh-TW').replace(/\s+/g, '');
 }
@@ -45,10 +72,11 @@ function matches(entry, query, scope, color, status) {
 }
 
 async function start() {
-  const response = await fetch('./assets/catalog.json');
+  const response = await fetch('./assets/catalog.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
   const data = await response.json();
   const overrides = loadOverrides();
+  const initialOverrideCount = overrides.size;
   const totals = new Map();
   const fragment = document.createDocumentFragment();
 
@@ -83,6 +111,7 @@ async function start() {
       const key = JSON.stringify([item.location ?? '', item.name, Boolean(item.rare), color.label]);
       checkbox.defaultChecked = item.marked.includes(color.label);
       const saved = overrides.get(key);
+      if (saved === checkbox.defaultChecked) overrides.delete(key);
       checkbox.checked = typeof saved === 'boolean' ? saved : checkbox.defaultChecked;
       checkbox.setAttribute('aria-label', `${title}・${color.label}色`);
       const mark = document.createElement('span');
@@ -99,11 +128,7 @@ async function start() {
       checkbox.addEventListener('change', () => {
         if (checkbox.checked === checkbox.defaultChecked) overrides.delete(key);
         else overrides.set(key, checkbox.checked);
-        try {
-          localStorage.setItem(storageKey, JSON.stringify([...overrides]));
-        } catch {
-          storageWarning.hidden = false;
-        }
+        saveOverrides(overrides);
         updateTotals();
         updateResults();
         if (card.hidden) results.focus();
@@ -154,6 +179,9 @@ async function start() {
     search.focus();
   });
   cards.append(fragment);
+  if (overrides.size !== initialOverrideCount) saveOverrides(overrides);
+  document.querySelector('#download-catalog').addEventListener('click', () => downloadCatalog(entries));
+  document.querySelector('#collection-tools').hidden = false;
   filters.hidden = false;
   updateTotals();
   updateResults();

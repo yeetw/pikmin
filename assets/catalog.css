@@ -80,6 +80,12 @@ h1 span { color: var(--orange); white-space: nowrap; }
 .legend { display: flex; align-items: center; gap: 12px; }
 .legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .legend .mark { width: 24px; border-radius: 6px; font-size: .875rem; }
+.collection-tools { margin: 0 0 12px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-size: .875rem; }
+.collection-tools summary { cursor: pointer; font-weight: 700; }
+.collection-tools p { margin: 8px 0 10px; color: var(--muted); }
+.collection-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.collection-actions button { padding: 8px 12px; border: 0; border-radius: 7px; color: #fff; background: var(--plum); }
+.collection-actions a { text-underline-offset: 3px; }
 #storage-warning { color: #8a3b14; }
 
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
