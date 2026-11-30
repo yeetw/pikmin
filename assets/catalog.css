@@ -105,6 +105,8 @@ h1 span { color: var(--accent); white-space: nowrap; }
 .mark::before { content: 'x'; }
 .swatch.is-marked .mark { border-color: var(--fill-border, var(--color-bg)); background: var(--color-bg); }
 .swatch.is-marked .mark::before { content: none; }
+.swatch.has-variants .mark { color: var(--ink); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.swatch.has-variants .mark::before { content: none; }
 .color-name { font-size: .875rem; color: var(--ink); }
 .red { --color-bg: #ff6666; }
 .yellow { --color-bg: #f7d58c; }

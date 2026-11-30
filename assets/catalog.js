@@ -23,21 +23,33 @@ function normalize(value) {
   return value.normalize('NFKC').toLocaleLowerCase('zh-TW').replace(/\s+/g, '');
 }
 
+function collectionByColor(item) {
+  const collection = new Map();
+  for (const { label } of colors) {
+    const variants = item.variants ? item.variants[label] : [item.marked.includes(label)];
+    if (!variants?.length) continue;
+    collection.set(label, { marked: variants.filter(Boolean).length, total: variants.length });
+  }
+  return collection;
+}
+
 function matches(entry, query, scope, color, status) {
   if (!entry.searchText.includes(query)) return false;
   if (scope === 'rare' && !entry.rare) return false;
   if (scope === 'place' && !entry.location) return false;
   if (scope === 'event' && entry.location) return false;
   if (status === 'all') return true;
-  return colors.some(({ label }) => (
-    (!color || color === label) && entry.marked.includes(label) === (status === 'marked')
-  ));
+  for (const [label, { marked, total }] of entry.collection) {
+    if (color && color !== label) continue;
+    if (status === 'marked' ? marked > 0 : marked < total) return true;
+  }
+  return false;
 }
 
 async function start() {
   const response = await fetch('./assets/catalog.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
-  const data = await response.json();
+  const data = (await response.json()).map((item) => ({ ...item, collection: collectionByColor(item) }));
   const fragment = document.createDocumentFragment();
   let allMarked = 0;
 
@@ -46,7 +58,7 @@ async function start() {
     const total = document.createElement('li');
     total.className = `color-total ${color.theme}`;
     const count = document.createElement('strong');
-    const marked = data.filter((item) => item.marked.includes(color.label)).length;
+    const marked = data.reduce((sum, item) => sum + (item.collection.get(color.label)?.marked ?? 0), 0);
     count.textContent = number.format(marked);
     allMarked += marked;
     const label = document.createElement('span');
@@ -68,15 +80,23 @@ async function start() {
     swatches.setAttribute('aria-label', `${title}各色收藏狀態`);
 
     for (const color of colors) {
-      const marked = item.marked.includes(color.label);
+      const collection = item.collection.get(color.label);
+      if (!collection) continue;
+      const { marked, total } = collection;
       const tile = document.createElement('span');
       tile.className = `swatch ${color.theme}`;
-      tile.classList.toggle('is-marked', marked);
+      tile.classList.toggle('is-marked', marked > 0);
       tile.setAttribute('role', 'img');
-      tile.setAttribute('aria-label', `${color.label}色，${marked ? '已標記' : '未標記'}`);
       const mark = document.createElement('span');
       mark.className = 'mark';
       mark.setAttribute('aria-hidden', 'true');
+      let status = marked ? '已標記' : '未標記';
+      if (total > 1) {
+        tile.classList.add('has-variants');
+        mark.textContent = `${marked}/${total}`;
+        status = `${total} 種中已收藏 ${marked} 種`;
+      }
+      tile.setAttribute('aria-label', `${color.label}色，${status}`);
       const caption = document.createElement('span');
       caption.className = 'color-name';
       caption.setAttribute('aria-hidden', 'true');
