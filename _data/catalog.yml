@@ -300,7 +300,7 @@
 - name: "文具"
   location: "文具店"
   available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/june26-stationerydecor
-  marked: "黃白"
+  marked: "黃紫白"
 - name: "超級瑪利歐鑰匙圈"
   available: "紅黃藍紫" # https://pikminbloom.com/zh_hant/news/apr26-supermario
   marked: "紅黃藍紫"
