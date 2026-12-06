@@ -141,7 +141,7 @@
 - name: "糕點"
   location: "麵包店"
   available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖 IMG_2063
-  marked: ""
+  marked: "灰"
 - name: "剪刀"
   location: "美容院"
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
@@ -420,7 +420,7 @@
   marked: "黃紫白粉灰冰"
 - name: "手搖鈴"
   available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/dec26-holidayevent
-  marked: "粉灰冰"
+  marked: "紅白粉灰冰"
 - name: "奶嘴"
   available: "紅" # Pikipedia 活動圖鑑，發放公告 https://pikminbloom.com/zh_hant/news/nov25-closetoyou
   marked: "紅"
