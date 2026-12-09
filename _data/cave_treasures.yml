@@ -1,7 +1,7 @@
 # 地點類別：https://scopelyexplore.helpshift.com/hc/zh-hant/11-pikmin-bloom/faq/2653-secret-cave/
 # 首波每個地點各 9 種寶物：https://getnews.jp/archives/3759402
 # collected 依遊戲內圖鑑的格位記錄，slot 從左到右、由上到下，自 1 起算。
-# 寶物詳情確認後，可填 count、firstDate（加引號）、firstLocation、postcard（名稱）。
+# 寶物詳情確認後，可填 count、energy、firstDate（加引號）、firstLocation、postcard（名稱）。
 - location: 公園
   total: 9
   collected:
@@ -11,9 +11,19 @@
   total: 9
   collected:
     - slot: 1
-      name: 滑板 # 依照片外觀暫記
+      name: 城鎮採礦車
+      count: 1
+      energy: 75
+      firstDate: '2026-12-09 12:39'
+      firstLocation: 南門里 中正區
+      postcard: 樂活花園
     - slot: 3
-      name: 硬幣 # 依照片外觀暫記
+      name: '金幣: 羽翅皮克敏'
+      count: 1
+      energy: 75
+      firstDate: '2026-12-09 12:41'
+      firstLocation: 龍光里 中正區
+      postcard: 國語日報
 - location: 餐廳
   total: 9
 - location: 咖啡廳

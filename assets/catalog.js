@@ -139,6 +139,7 @@ function renderTreasureSlot(slotNumber, treasure) {
   slot.append(name);
   const details = [
     treasure.count ? `獲得 ${number.format(treasure.count)} 次` : '已取得',
+    treasure.energy != null && `閃亮亮能量 ${number.format(treasure.energy)}`,
     [treasure.firstDate, treasure.firstLocation].filter(Boolean).join(' · '),
     treasure.postcard && `明信片 ${treasure.postcard}`,
   ];
