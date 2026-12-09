@@ -58,7 +58,7 @@ function enableFilterShortcut(updateResults) {
   let openingValues;
 
   function updateShortcut() {
-    shortcut.hidden = !mobile.matches || filterSlot.getBoundingClientRect().bottom > 0;
+    shortcut.hidden = !mobile.matches || !filterSlot.getClientRects().length || filterSlot.getBoundingClientRect().bottom > 0;
   }
 
   shortcut.addEventListener('click', () => {
@@ -82,7 +82,109 @@ function enableFilterShortcut(updateResults) {
     if (!mobile.matches && filterDialog.open) filterDialog.close();
     updateShortcut();
   });
+  new ResizeObserver(updateShortcut).observe(filterSlot);
   updateShortcut();
+}
+
+function enableCatalogTabs() {
+  const tabList = document.querySelector('#catalog-tabs');
+  const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+
+  function selectTab(selectedTab) {
+    for (const tab of tabs) {
+      const isSelected = tab === selectedTab;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !isSelected;
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex;
+      switch (event.key) {
+        case 'ArrowLeft': nextIndex = (index + tabs.length - 1) % tabs.length; break;
+        case 'ArrowRight': nextIndex = (index + 1) % tabs.length; break;
+        case 'Home': nextIndex = 0; break;
+        case 'End': nextIndex = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      selectTab(tabs[nextIndex]);
+      tabs[nextIndex].focus();
+    });
+  });
+  tabList.hidden = false;
+}
+
+function renderTreasureSlot(slotNumber, treasure) {
+  const slot = document.createElement('li');
+  slot.className = 'treasure-slot';
+  const position = document.createElement('span');
+  position.className = 'sr-only';
+  position.textContent = treasure ? `第 ${slotNumber} 格` : `第 ${slotNumber} 格，未取得`;
+  slot.append(position);
+  if (!treasure) {
+    const placeholder = document.createElement('span');
+    placeholder.className = 'treasure-placeholder';
+    placeholder.setAttribute('aria-hidden', 'true');
+    slot.append(placeholder);
+    return slot;
+  }
+
+  slot.classList.add('is-collected');
+  const name = document.createElement('strong');
+  name.textContent = treasure.name;
+  slot.append(name);
+  const details = [
+    treasure.count ? `獲得 ${number.format(treasure.count)} 次` : '已取得',
+    [treasure.firstDate, treasure.firstLocation].filter(Boolean).join(' · '),
+    treasure.postcard && `明信片 ${treasure.postcard}`,
+  ];
+  for (const text of details.filter(Boolean)) {
+    const detail = document.createElement('span');
+    detail.className = 'treasure-count';
+    detail.textContent = text;
+    slot.append(detail);
+  }
+  return slot;
+}
+
+async function startTreasureCatalog() {
+  const response = await fetch('./assets/cave-treasures.json', { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`Cave treasure request failed (${response.status})`);
+  const data = await response.json();
+  const fragment = document.createDocumentFragment();
+  let collectedTotal = 0;
+  let treasureTotal = 0;
+
+  for (const { location, total, collected = [] } of data) {
+    const bySlot = new Map(collected.map((treasure) => [treasure.slot, treasure]));
+    const card = document.createElement('article');
+    card.className = 'card treasure-card';
+    const header = document.createElement('header');
+    header.className = 'card-meta';
+    const heading = document.createElement('h3');
+    heading.textContent = location;
+    const count = document.createElement('span');
+    count.className = 'treasure-count';
+    count.textContent = `${number.format(bySlot.size)} / ${number.format(total)}`;
+    header.append(heading, count);
+    const slots = document.createElement('ol');
+    slots.className = 'treasure-slots';
+    slots.setAttribute('role', 'list');
+    for (let slot = 1; slot <= total; slot++) {
+      slots.append(renderTreasureSlot(slot, bySlot.get(slot)));
+    }
+    card.append(header, slots);
+    fragment.append(card);
+    collectedTotal += bySlot.size;
+    treasureTotal += total;
+  }
+
+  document.querySelector('#treasure-cards').append(fragment);
+  document.querySelector('#treasure-results').textContent = `已取得 ${number.format(collectedTotal)} / ${number.format(treasureTotal)} 種寶物`;
 }
 
 async function start() {
@@ -187,6 +289,11 @@ async function start() {
   enableFilterShortcut(updateResults);
 }
 
+enableCatalogTabs();
+startTreasureCatalog().catch((error) => {
+  console.error(error);
+  document.querySelector('#treasure-results').textContent = '洞窟寶物載入失敗，請重新整理頁面。';
+});
 start().catch((error) => {
   console.error(error);
   results.textContent = '圖鑑載入失敗，請重新整理頁面。';

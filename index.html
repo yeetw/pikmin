@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f9fc">
-  <meta name="description" content="瀏覽 yee 的 Pikmin Bloom 飾品圖鑑，依地點、系列與花色查找飾品與收藏紀錄。">
+  <meta name="description" content="瀏覽 yee 的 Pikmin Bloom 飾品皮克敏與洞窟寶物收藏紀錄。">
   <title>飾品皮克敏收藏｜yee 的皮克敏</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="manifest" href="./site.webmanifest">
   <link rel="preload" href="./assets/fonts/jf-openhuninn-2.1.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./assets/catalog.css?v=20">
-  <script src="./assets/catalog.js?v=10" type="module"></script>
+  <link rel="stylesheet" href="./assets/catalog.css?v=21">
+  <script src="./assets/catalog.js?v=11" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#catalog">跳到圖鑑</a>
@@ -31,46 +31,62 @@
   </header>
 
   <main class="wrap catalog" id="catalog" tabindex="-1">
-    <div class="section-heading">
-      <h2>瀏覽圖鑑</h2>
-      <div class="search">
-        <label class="sr-only" for="search">搜尋飾品或地點</label>
-        <input id="search" type="search" placeholder="搜尋飾品或地點" spellcheck="false" autocomplete="off">
-        <button class="search-clear" id="search-clear" type="button" aria-label="清除搜尋" hidden>×</button>
-      </div>
+    <div class="catalog-tabs" id="catalog-tabs" role="tablist" aria-label="收藏圖鑑" hidden>
+      <button type="button" role="tab" id="decor-tab" aria-selected="true" aria-controls="decor-panel">飾品皮克敏</button>
+      <button type="button" role="tab" id="treasure-tab" aria-selected="false" aria-controls="treasure-panel" tabindex="-1">洞窟寶物</button>
     </div>
 
-    <div class="filter-slot" id="filter-slot" hidden>
-      <form class="filters" id="filters" aria-label="篩選圖鑑">
-        <fieldset class="scope">
-          <legend class="sr-only">飾品系列</legend>
-          <label><input type="radio" name="scope" value="all" checked><span>全部</span></label>
-          <label><input type="radio" name="scope" value="place"><span>地點</span></label>
-          <label><input type="radio" name="scope" value="event"><span>活動</span></label>
-          <label><input type="radio" name="scope" value="rare"><span>稀有</span></label>
-        </fieldset>
-        <div class="filter-options">
-          <label class="select"><span class="sr-only">皮克敏種類</span><select name="color" id="color"><option value="">全部</option></select></label>
-          <label class="select"><span class="sr-only">皮皮的狀態</span><select name="status">
-            <option value="all">皮皮的狀態</option>
-            <option value="marked">已經有了</option>
-            <option value="unmarked">還沒有</option>
-          </select></label>
+    <section id="decor-panel" role="tabpanel" aria-labelledby="decor-tab" tabindex="0">
+      <div class="section-heading">
+        <h2>瀏覽圖鑑</h2>
+        <div class="search">
+          <label class="sr-only" for="search">搜尋飾品或地點</label>
+          <input id="search" type="search" placeholder="搜尋飾品或地點" spellcheck="false" autocomplete="off">
+          <button class="search-clear" id="search-clear" type="button" aria-label="清除搜尋" hidden>×</button>
         </div>
-      </form>
-    </div>
-    <button class="filter-shortcut" id="filter-shortcut" type="button" aria-label="篩選" aria-haspopup="dialog" aria-controls="filter-dialog" hidden></button>
-    <dialog class="filter-dialog" id="filter-dialog" aria-labelledby="filter-dialog-title">
-      <h2 id="filter-dialog-title">篩選圖鑑</h2>
-      <form method="dialog"><button class="filter-done" type="submit">完成</button></form>
-    </dialog>
+      </div>
 
-    <p class="results-bar" id="results" role="status" tabindex="-1">正在載入圖鑑…</p>
-    <div class="cards" id="cards"></div>
-    <div class="empty" id="empty" hidden>
-      <p>找不到符合條件的飾品。</p>
-      <button type="button" id="reset">清除搜尋與篩選</button>
-    </div>
+      <div class="filter-slot" id="filter-slot" hidden>
+        <form class="filters" id="filters" aria-label="篩選圖鑑">
+          <fieldset class="scope">
+            <legend class="sr-only">飾品系列</legend>
+            <label><input type="radio" name="scope" value="all" checked><span>全部</span></label>
+            <label><input type="radio" name="scope" value="place"><span>地點</span></label>
+            <label><input type="radio" name="scope" value="event"><span>活動</span></label>
+            <label><input type="radio" name="scope" value="rare"><span>稀有</span></label>
+          </fieldset>
+          <div class="filter-options">
+            <label class="select"><span class="sr-only">皮克敏種類</span><select name="color" id="color"><option value="">全部</option></select></label>
+            <label class="select"><span class="sr-only">皮皮的狀態</span><select name="status">
+              <option value="all">皮皮的狀態</option>
+              <option value="marked">已經有了</option>
+              <option value="unmarked">還沒有</option>
+            </select></label>
+          </div>
+        </form>
+      </div>
+      <button class="filter-shortcut" id="filter-shortcut" type="button" aria-label="篩選" aria-haspopup="dialog" aria-controls="filter-dialog" hidden></button>
+      <dialog class="filter-dialog" id="filter-dialog" aria-labelledby="filter-dialog-title">
+        <h2 id="filter-dialog-title">篩選圖鑑</h2>
+        <form method="dialog"><button class="filter-done" type="submit">完成</button></form>
+      </dialog>
+
+      <p class="results-bar" id="results" role="status" tabindex="-1">正在載入圖鑑…</p>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="empty" hidden>
+        <p>找不到符合條件的飾品。</p>
+        <button type="button" id="reset">清除搜尋與篩選</button>
+      </div>
+    </section>
+
+    <section id="treasure-panel" role="tabpanel" aria-labelledby="treasure-tab" tabindex="0" hidden>
+      <div class="section-heading">
+        <h2>洞窟寶物</h2>
+        <a class="gallery-link" href="https://scopelyexplore.helpshift.com/hc/zh-hant/11-pikmin-bloom/faq/2653-secret-cave/">官方寶物圖鑑說明</a>
+      </div>
+      <p class="results-bar" id="treasure-results" role="status">正在載入洞窟寶物…</p>
+      <div class="cards" id="treasure-cards"></div>
+    </section>
     <noscript><p>請啟用 JavaScript 以瀏覽圖鑑。</p></noscript>
   </main>
 

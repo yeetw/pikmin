@@ -1,0 +1,19 @@
+# 地點類別：https://scopelyexplore.helpshift.com/hc/zh-hant/11-pikmin-bloom/faq/2653-secret-cave/
+# 首波每個地點各 9 種寶物：https://getnews.jp/archives/3759402
+# collected 依遊戲內圖鑑的格位記錄，slot 從左到右、由上到下，自 1 起算。
+# 寶物詳情確認後，可填 count、firstDate（加引號）、firstLocation、postcard（名稱）。
+- location: 公園
+  total: 9
+  collected:
+    - slot: 3
+      name: 沙灘球 # 依照片外觀暫記
+- location: 路邊
+  total: 9
+- location: 餐廳
+  total: 9
+- location: 咖啡廳
+  total: 9
+- location: 水邊
+  total: 9
+- location: 森林
+  total: 9

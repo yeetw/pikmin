@@ -66,6 +66,10 @@ h1 span { color: var(--accent); white-space: nowrap; }
 .color-total strong { font-size: clamp(.83rem, 1.45vw, 1.02rem); font-variant-numeric: tabular-nums; }
 
 .catalog { padding-block: 34px 0; }
+.catalog-tabs { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+.catalog-tabs button { min-height: 44px; padding: 6px 6px 8px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font-weight: 700; }
+.catalog-tabs button:hover { color: var(--accent-strong); }
+.catalog-tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--accent-strong); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px 28px; }
 .section-heading h2 { margin: 0; font-weight: 825; font-size: clamp(1.85rem, 3.1vw, 2.4rem); letter-spacing: -.015em; }
 .search { position: relative; width: min(100%, 355px); flex-shrink: 0; }
@@ -151,6 +155,16 @@ body:has(.filter-dialog:modal) { overflow: hidden; }
 .pink { --color-bg: #f7c6d7; }
 .gray { --color-bg: #7f8284; }
 .ice { --color-bg: #a2e0e8; }
+.treasure-card { padding-bottom: 16px; }
+.treasure-card .card-meta { justify-content: flex-start; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.treasure-card h3 { margin: 0; }
+.treasure-count { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.treasure-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.treasure-slot { display: grid; align-content: center; justify-items: center; min-height: 51px; padding: 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); text-align: center; overflow-wrap: anywhere; }
+.treasure-slot.is-collected { border-color: var(--soft-blue-border); background: var(--soft-blue); }
+.treasure-slot > strong { font-size: .925rem; }
+.treasure-slot .treasure-count { font-size: .75rem; }
+.treasure-placeholder { width: 11px; height: 11px; border: 1px dashed var(--muted); border-radius: 50%; }
 .empty { border: 1px dashed var(--control-border); border-radius: 14px; padding: 2rem 1rem; text-align: center; }
 .empty p { margin: 0 0 1rem; }
 .empty button { border: 0; border-radius: 8px; background: var(--accent-strong); color: #fff; padding: 8px 13px; }
