@@ -135,7 +135,7 @@ function renderTreasureSlot(slotNumber, treasure) {
 
   slot.classList.add('is-collected');
   const name = document.createElement('strong');
-  name.textContent = treasure.name;
+  name.textContent = treasure.name.replace(/([:：])\s*/g, '$1\n');
   slot.append(name);
   return slot;
 }
