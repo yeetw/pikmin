@@ -5,6 +5,10 @@
 - location: 公園
   total: 9
   collected:
+    - slot: 2
+      name: 夢想捕手
+      count: 1
+      energy: 75
     - slot: 3
       name: 沙灘球 # 依照片外觀暫記
 - location: 路邊
@@ -33,6 +37,11 @@
       postcard: 國語日報
 - location: 餐廳
   total: 9
+  collected:
+    - slot: 2
+      name: 狗狗睡床
+      count: 1
+      energy: 75
 - location: 咖啡廳
   total: 9
   collected:
