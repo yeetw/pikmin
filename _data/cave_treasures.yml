@@ -17,6 +17,13 @@
       firstDate: '2026-12-09 12:39'
       firstLocation: 南門里 中正區
       postcard: 樂活花園
+    - slot: 2
+      name: 太空陀螺
+      count: 2
+      energy: 75
+      firstDate: '2026-12-10 00:33'
+      firstLocation: 龍光里 中正區
+      postcard: 國語日報
     - slot: 3
       name: '金幣: 羽翅皮克敏'
       count: 1
@@ -28,6 +35,14 @@
   total: 9
 - location: 咖啡廳
   total: 9
+  collected:
+    - slot: 2
+      name: '咖啡杯: 藍色皮克敏'
+      count: 1
+      energy: 75
+      firstDate: '2026-12-10 00:37'
+      firstLocation: 星巴克 華江里 板橋區
+      postcard: 小刺蝟愛蘋果
 - location: 水邊
   total: 9
 - location: 森林
