@@ -137,18 +137,6 @@ function renderTreasureSlot(slotNumber, treasure) {
   const name = document.createElement('strong');
   name.textContent = treasure.name;
   slot.append(name);
-  const details = [
-    treasure.count ? `獲得 ${number.format(treasure.count)} 次` : '已取得',
-    treasure.energy != null && `閃亮亮能量 ${number.format(treasure.energy)}`,
-    [treasure.firstDate, treasure.firstLocation].filter(Boolean).join(' · '),
-    treasure.postcard && `明信片 ${treasure.postcard}`,
-  ];
-  for (const text of details.filter(Boolean)) {
-    const detail = document.createElement('span');
-    detail.className = 'treasure-count';
-    detail.textContent = text;
-    slot.append(detail);
-  }
   return slot;
 }
 

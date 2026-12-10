@@ -163,7 +163,6 @@ body:has(.filter-dialog:modal) { overflow: hidden; }
 .treasure-slot { display: grid; align-content: center; justify-items: center; min-height: 51px; padding: 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); text-align: center; overflow-wrap: anywhere; }
 .treasure-slot.is-collected { border-color: var(--soft-blue-border); background: var(--soft-blue); }
 .treasure-slot > strong { font-size: .925rem; }
-.treasure-slot .treasure-count { font-size: .75rem; }
 .treasure-placeholder { width: 11px; height: 11px; border: 1px dashed var(--muted); border-radius: 50%; }
 .empty { border: 1px dashed var(--control-border); border-radius: 14px; padding: 2rem 1rem; text-align: center; }
 .empty p { margin: 0 0 1rem; }
