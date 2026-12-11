@@ -5,6 +5,13 @@
 - location: 公園
   total: 9
   collected:
+    - slot: 1
+      name: 夢想之球
+      count: 2
+      energy: 75
+      firstDate: '2026-12-11 01:50'
+      firstLocation: 中港公園 立基里 新莊區
+      postcard: 四維公園綠龜溜滑梯
     - slot: 2
       name: 夢想捕手
       count: 1
@@ -38,10 +45,20 @@
 - location: 餐廳
   total: 9
   collected:
+    - slot: 1
+      name: 勇者之劍
+      energy: 75
     - slot: 2
       name: 狗狗睡床
       count: 1
       energy: 75
+    - slot: 3
+      name: '廚師帽子: 羽翅皮克敏'
+      count: 1
+      energy: 75
+      firstDate: '2026-12-11 01:47'
+      firstLocation: 珍寶園餐廳 華江里 萬華區
+      postcard: 國語日報
 - location: 咖啡廳
   total: 9
   collected:
