@@ -69,6 +69,9 @@
       firstDate: '2026-12-10 00:37'
       firstLocation: 星巴克 華江里 板橋區
       postcard: 小刺蝟愛蘋果
+    - slot: 3
+      name: '咖啡杯: 羽翅皮克敏'
+      energy: 75
 - location: 水邊
   total: 9
 - location: 森林
