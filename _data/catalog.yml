@@ -162,7 +162,17 @@
 - name: "四葉幸運草"
   location: "公園"
   available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖 IMG_2064
-  marked: "紅藍紫白粉灰冰"
+  marked: "紅黃藍紫白粉灰冰"
+- name: "幸運草"
+  location: "公園"
+  rare: true
+  available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖
+  marked: "紅紫"
+- name: "四葉幸運草"
+  location: "公園"
+  rare: true
+  available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖
+  marked: "冰"
 - name: "迷你書"
   location: "圖書館"
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
