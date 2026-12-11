@@ -71,7 +71,11 @@
       postcard: 小刺蝟愛蘋果
     - slot: 3
       name: '咖啡杯: 羽翅皮克敏'
+      count: 1
       energy: 75
+      firstDate: '2026-12-10 12:49'
+      firstLocation: Mellow Coffee 華翠里 板橋區
+      postcard: 小刺蝟愛蘋果
 - location: 水邊
   total: 9
 - location: 森林
