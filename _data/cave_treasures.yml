@@ -59,6 +59,9 @@
       firstDate: '2026-12-11 01:47'
       firstLocation: 珍寶園餐廳 華江里 萬華區
       postcard: 國語日報
+    - slot: 5
+      name: 魚兒墊
+      energy: 150
 - location: 咖啡廳
   total: 9
   collected:
@@ -78,5 +81,17 @@
       postcard: 小刺蝟愛蘋果
 - location: 水邊
   total: 9
+  collected:
+    - slot: 1
+      name: 超存在X
+      energy: 75
 - location: 森林
   total: 9
+  collected:
+    - slot: 3
+      name: '橡栗: 黃色皮克敏'
+      count: 1
+      energy: 75
+      firstDate: '2026-12-12 02:29'
+      firstLocation: 營盤里 新莊區
+      postcard: 跨欄

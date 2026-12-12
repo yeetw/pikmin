@@ -103,7 +103,7 @@
 - name: "貝殼"
   location: "海灘"
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
-  marked: "紅黃紫粉灰"
+  marked: "紅黃紫白粉灰"
 - name: "漢堡"
   location: "漢堡店"
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
@@ -150,7 +150,7 @@
   location: "美容院"
   rare: true
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
-  marked: "紅"
+  marked: "紅黃"
 - name: "髮圈"
   location: "服裝店"
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
@@ -430,7 +430,7 @@
   marked: "紅黃紫白粉灰冰"
 - name: "手搖鈴"
   available: "紅黃藍紫白粉灰冰" # https://pikminbloom.com/zh_hant/news/dec26-holidayevent
-  marked: "紅白粉灰冰"
+  marked: "紅紫白粉灰冰"
 - name: "奶嘴"
   available: "紅" # Pikipedia 活動圖鑑，發放公告 https://pikminbloom.com/zh_hant/news/nov25-closetoyou
   marked: "紅"
