@@ -99,7 +99,7 @@
   location: "車站"
   rare: true
   available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
-  marked: "紅粉灰"
+  marked: "紅粉灰冰"
 - name: "貝殼"
   location: "海灘"
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
