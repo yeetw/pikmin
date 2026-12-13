@@ -167,7 +167,7 @@
   location: "公園"
   rare: true
   available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖
-  marked: "紅紫"
+  marked: "紅黃紫"
 - name: "四葉幸運草"
   location: "公園"
   rare: true
