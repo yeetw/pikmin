@@ -91,6 +91,9 @@
 - location: 森林
   total: 9
   collected:
+    - slot: 2
+      name: 博士鍾愛的放大鏡
+      energy: 75
     - slot: 3
       name: '橡栗: 黃色皮克敏'
       count: 1
