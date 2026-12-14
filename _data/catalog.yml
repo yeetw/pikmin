@@ -103,7 +103,7 @@
 - name: "貝殼"
   location: "海灘"
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
-  marked: "紅黃紫白粉灰"
+  marked: "紅黃藍紫白粉灰"
 - name: "漢堡"
   location: "漢堡店"
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
