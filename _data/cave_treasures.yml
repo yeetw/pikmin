@@ -91,6 +91,13 @@
     - slot: 3
       name: '擬餌: 白色皮克敏'
       energy: 75
+    - slot: 6
+      name: '擬餌: 紅色皮克敏'
+      count: 1
+      energy: 150
+      firstDate: '2026-12-15 12:53'
+      firstLocation: 頂福里 香山區
+      postcard: 香山濕地生態館
 - location: 森林
   total: 9
   collected:
