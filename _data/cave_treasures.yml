@@ -85,6 +85,9 @@
     - slot: 1
       name: 超存在X
       energy: 75
+    - slot: 2
+      name: 萬中選一帥哥
+      energy: 75
     - slot: 3
       name: '擬餌: 白色皮克敏'
       energy: 75
