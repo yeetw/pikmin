@@ -128,7 +128,7 @@
   location: "超市"
   rare: true
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
-  marked: "灰"
+  marked: "紅灰"
 - name: "法國麵包"
   location: "麵包店"
   available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖 IMG_2063
