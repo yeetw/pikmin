@@ -107,6 +107,9 @@
 - location: 森林
   total: 9
   collected:
+    - slot: 1
+      name: 命運導演
+      energy: 75
     - slot: 2
       name: 博士鍾愛的放大鏡
       energy: 75
