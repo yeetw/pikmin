@@ -56,7 +56,7 @@
   location: "森林"
   rare: true
   available: "紅黃藍紫白粉灰冰" # Pikipedia 地點圖鑑
-  marked: "紅"
+  marked: "紅藍"
 - name: "橡栗"
   location: "森林"
   rare: true
@@ -276,7 +276,7 @@
   marked: "黃"
   # 同色飾品依遊戲圖鑑的順序記錄。
   variants:
-    黃: [true, false, true, false, true, true]
+    黃: [true, false, true, true, true, true]
 - name: "仙女燈"
   location: "電器行"
   available: "黃" # https://pikminbloom.com/zh_hant/news/dec23-fairylightsdecor
