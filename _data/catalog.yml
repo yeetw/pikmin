@@ -70,7 +70,7 @@
   location: "水邊"
   rare: true
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
-  marked: "紅黃灰"
+  marked: "紅黃藍灰"
 - name: "郵票"
   location: "郵局"
   available: "紅黃藍紫白粉灰" # Pikipedia 地點圖鑑
@@ -467,6 +467,9 @@
 - name: "五週年紀念零食"
   available: "紅黃藍紫白粉灰" # https://pikminbloom.com/zh_hant/news/nov26-familymart
   marked: "紅黃藍紫白粉灰"
+- name: "日式點心"
+  available: "紅黃藍紫白粉灰冰" # 遊戲圖鑑截圖（世界美食）
+  marked: "紫"
 - name: "金色飛機玩具"
   available: "黃" # https://pikminbloom.com/zh_hant/news/oct25-evaair
   marked: "黃"
